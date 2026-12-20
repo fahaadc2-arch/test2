@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ذاكر مع برادوس</title>
+<meta name="claude:search" content="موقع مذاكرة عربي لمادة نظم المعلومات الإدارية. فيه دروس مبسطة بقوائم وأسئلة اختيار من متعدد مع اختيار عدد الأسئلة، وحفظ الأسئلة الخاطئة لمراجعتها لاحقًا، مع وضع نهاري بألوان البيج ووضع ليلي، وتحكم بالسطوع وحجم الخط، وعبارات تحفيزية، ومشغّل موسيقى لملفات المستخدم، ونظام رتب ونقاط SR وشارات وإحصائيات، وإمكانية استيراد منهج جديد، ولعبة صغيرة لكاشير مقهى بورديات نهار وليل. يشبه تطبيقات البطاقات التعليمية والاختبارات القصيرة.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF1E1;--card:#FFFBF3;--ink:#3B2B1D;--mut:#7A6550;--br:#1F8A7D;--brd:#17695F;--ac:#F6B042;--ok:#2E9A5E;--bad:#D4503F;--ln:#EBDCC2;--hd:#F1DCB8;--hdt:#4A3320;--onbr:#fff;--hg:linear-gradient(135deg,#F7C568,#F09A78);--hgt:#3B2B1D;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C1713;--card:#271F19;--ink:#F3E8D6;--mut:#BBA78E;--br:#E0A050;--brd:#F0BE82;--ln:#3C3128;--hd:#120E0B;--hdt:#F3E8D6;--onbr:#2A1B0C;--hg:linear-gradient(135deg,#7A4A22,#4B3326);--hgt:#F3E8D6;--ok:#4DBB80;--bad:#E8705F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1C1713;--card:#271F19;--ink:#F3E8D6;--mut:#BBA78E;--br:#E0A050;--brd:#F0BE82;--ln:#3C3128;--hd:#120E0B;--hdt:#F3E8D6;--onbr:#2A1B0C;--hg:linear-gradient(135deg,#7A4A22,#4B3326);--hgt:#F3E8D6;--ok:#4DBB80;--bad:#E8705F;color-scheme:dark}
+details:nth-of-type(5n+1){--c:#F28C6B}details:nth-of-type(5n+2){--c:#8DB580}details:nth-of-type(5n+3){--c:#6FB3D6}details:nth-of-type(5n+4){--c:#B39DDB}details:nth-of-type(5n){--c:#F2C14E}
+#th{background:transparent;color:var(--hdt);border:2px solid color-mix(in srgb,var(--hdt) 35%,transparent);padding:2px 12px;font-size:20px;border-radius:20px}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 calc(17px*var(--fs,1))/1.8 Tajawal,Tahoma,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--hd);color:var(--hdt);padding:14px 16px 0}
+.top{max-width:860px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{margin:0;font-size:26px;font-weight:800}h1 small{display:block;font-size:13px;font-weight:400;opacity:.8}
+#pr{font-size:14px;text-align:left;min-width:110px}
+.bar{height:8px;border-radius:9px;background:color-mix(in srgb,var(--hdt) 20%,transparent);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .4s}
+nav{max-width:860px;margin:10px auto 0;display:flex;gap:4px}
+nav a{flex:1;text-align:center;padding:10px 4px;color:var(--hdt);text-decoration:none;border-radius:12px 12px 0 0;opacity:.75;font-weight:800;font-size:15px}
+nav a.on{background:var(--bg);color:var(--ink);opacity:1}
+nav b{background:var(--bad);color:#fff;border-radius:20px;padding:0 8px;font-size:13px;margin-right:4px}
+main{max-width:860px;margin:auto;padding:18px 16px 60px}
+.hero{background:var(--hg);color:var(--hgt);border-radius:20px;padding:20px 22px;margin-bottom:16px}.hero h2{margin:0 0 4px;font-size:22px}.hero p{margin:0;opacity:.92}
+details{background:var(--card);border:1px solid var(--ln);border-right:6px solid var(--c,var(--br));border-radius:16px;margin-bottom:12px;overflow:hidden}
+summary{cursor:pointer;padding:14px 16px;font-weight:800;font-size:1.06em;display:flex;gap:10px;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}summary .ic{font-size:26px}summary .ck{margin-right:auto;color:var(--ok);font-size:22px}
+details[open] summary{border-bottom:1px solid var(--ln);color:var(--brd);background:color-mix(in srgb,var(--c,var(--br)) 18%,transparent)}
+details ul{margin:0;padding:12px 38px 4px 18px}details li{margin-bottom:8px}
+.ft{padding:6px 16px 14px}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:10px 18px;cursor:pointer;background:var(--br);color:var(--onbr)}
+button.g{background:transparent;color:var(--brd);border:2px solid var(--br)}button.r{background:transparent;color:var(--bad);border:2px solid var(--bad)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}.chips button{background:var(--bg);color:var(--ink);border:2px solid var(--ln)}.chips button.on{background:var(--ac);border-color:var(--ac);color:#12203A}
+.q{font-size:1.18em;font-weight:800;margin:6px 0 14px}.meta{color:var(--mut);font-size:14px;display:flex;justify-content:space-between}
+.o{display:block;width:100%;text-align:right;background:var(--bg);color:var(--ink);border:2px solid var(--ln);margin-bottom:10px;font-weight:500}
+.o.ok{background:var(--ok);border-color:var(--ok);color:#fff}.o.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.sc{font-size:48px;font-weight:800;color:var(--brd);margin:0}
+.wi{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin-bottom:10px}.wi span{flex:1 1 260px}.wi div{display:flex;gap:8px}
+.em{text-align:center;color:var(--mut);padding:30px 10px}
+#st{background:transparent;color:var(--hdt);border:2px solid color-mix(in srgb,var(--hdt) 35%,transparent);padding:2px 12px;font-size:20px;border-radius:20px}
+#sp{position:absolute;top:100%;left:12px;width:min(300px,92vw);background:var(--card);color:var(--ink);border:1px solid var(--ln);border-radius:16px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.2);font-size:15px}
+#sp label,#mb label{display:block;margin-bottom:10px}
+input[type=range]{width:100%;accent-color:var(--br);direction:ltr}
+#dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:99}
+#mp{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+#mt2{width:52px;height:52px;border-radius:50%;font-size:24px;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#mb{width:min(300px,88vw);max-height:68vh;overflow:auto;background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;line-height:1.7}
+#tt{display:block;font-size:16px;margin-bottom:6px}
+.tm{display:flex;justify-content:space-between;color:var(--mut);margin-bottom:8px;direction:ltr}
+.ct{display:flex;gap:6px;margin-bottom:10px;direction:ltr}.ct button{flex:1;padding:8px 0;font-size:18px}.ct button.on{background:var(--ac);color:#3B2B1D}
+.add{display:block;text-align:center;background:var(--br);color:var(--onbr);border-radius:12px;padding:8px;font-weight:800;cursor:pointer;margin-bottom:8px}
+#ql{margin:0 0 8px;padding:0 18px 0 0}#ql li{cursor:pointer}#ql li.on{color:var(--brd);font-weight:800}
+
+nav a{font-size:14px}
+select,input[type=date]{width:100%;font:inherit;padding:6px;border-radius:10px;border:2px solid var(--ln);background:var(--bg);color:var(--ink)}
+#sp{max-height:72vh;overflow:auto}a.add{text-decoration:none;color:var(--onbr)}
+#tm{margin:6px 0 10px}#tx{font-size:22px;font-weight:800;margin:0 8px}
+:root[data-theme=light][data-ac=sage]{--bg:#EEF4E8;--card:#FBFEF7;--ln:#D8E5CC;--hd:#DCEACB;--hg:linear-gradient(135deg,#B9E0A5,#7CC6B0)}
+:root[data-theme=light][data-ac=rose]{--bg:#FBEFF0;--card:#FFFAFA;--ln:#F0D6D9;--hd:#F6D9DC;--hg:linear-gradient(135deg,#F7B6C2,#F6C99A)}
+.cv li{filter:blur(6px);cursor:pointer}.cv li.rv{filter:none}
+.nt{width:100%;min-height:70px;margin-top:10px;font:inherit;border-radius:12px;border:2px solid var(--ln);background:var(--bg);color:var(--ink);padding:8px}
+.rk{display:flex;align-items:center;gap:6px;justify-content:flex-end;color:inherit;text-decoration:none;line-height:1.2}
+.box{margin-bottom:14px}.mr{text-align:center}.mw{color:var(--ok)}.ml{color:var(--bad)}
+.mc{display:inline-block;color:#fff;border-radius:20px;padding:2px 12px;margin:2px;font-weight:800}.mc.g{background:var(--ok)}.mc.r{background:var(--bad)}
+.dl{font-size:30px;font-weight:800;margin:4px 0}.rb{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px 0}.pb{width:80%;height:12px}.pb i{transition:width 1s}.up2{font-weight:800;color:var(--ok)}
+.rb2{display:flex;gap:16px;align-items:center}.rb2>div{flex:1}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;text-align:center;margin-top:8px}.tg>div{border-radius:12px;padding:6px 2px}.tg .cur{background:color-mix(in srgb,var(--ac) 35%,transparent)}.tg .lk{opacity:.3;filter:grayscale(1)}.tg small{display:block}
+.ln{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}.ln span{flex:0 0 42%}.ln .bar{flex:1;background:var(--ln)}.ln small{width:34px;text-align:left}
+.hl{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--ln)}.lp{margin:8px 0}
+.ts{position:fixed;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:20px;z-index:100;font-weight:800}
+.cf{position:fixed;top:-20px;z-index:100;font-size:24px;animation:fl 1.8s ease-in forwards;pointer-events:none}
+@keyframes fl{to{transform:translateY(105vh) rotate(360deg);opacity:.2}}
+#gp{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#gt{width:52px;height:52px;border-radius:50%;font-size:24px;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#gb{width:min(330px,92vw);max-height:78vh;overflow:auto;background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;line-height:1.6}
+.gh{display:flex;justify-content:space-between;margin-bottom:6px}
+#sc{position:relative;height:150px;border-radius:14px;overflow:hidden;background:linear-gradient(#BFE6FF,#FFF1D6);transition:background .6s}#sc.ngt{background:linear-gradient(#10183A,#3A2F66)}
+#sk{position:absolute;top:6px;left:10px;font-size:26px}
+#cq{position:absolute;bottom:34px;left:0;right:0;display:flex;justify-content:space-around;align-items:flex-end}
+.cu{text-align:center;width:70px}.cu.f{transform:scale(1.12)}
+.bb{background:#fff;color:#222;border-radius:10px;padding:1px 6px;font-size:16px;white-space:nowrap}
+.pt2{height:5px;background:rgba(0,0,0,.2);border-radius:5px;overflow:hidden;margin:2px 0}.pt2 i{display:block;height:100%}
+.fc{font-size:34px;line-height:1.1}
+.ctr{position:absolute;bottom:0;left:0;right:0;height:34px;background:#8A5A33;color:#fff;text-align:center;line-height:34px;font-weight:800}
+#gs{min-height:44px;margin:8px 0;font-weight:800}
+#ty{min-height:30px;font-size:22px;text-align:center;background:var(--bg);border-radius:10px;margin-bottom:6px}
+#mn{display:flex;gap:6px;justify-content:center;margin-bottom:8px}#mn button{font-size:22px;padding:6px 10px;background:var(--bg);border:2px solid var(--ln)}
+button:disabled{opacity:.4;cursor:default}
+#sc{height:auto;aspect-ratio:400/230;--bf:#9DB2C7;--wl:#E6EEF7;--gd:#CBB892;background:linear-gradient(#7EC8F2,#F6E7C8)}
+#sc.ngt{--bf:#141B36;--wl:#FFD86B;--gd:#1E2338;background:linear-gradient(#0B1030,#3A2F66)}
+#sc .st{opacity:0;transition:opacity .6s}#sc.ngt .st{opacity:1}
+#sc .wn{opacity:.2;transition:opacity .6s}#sc.ngt .wn{opacity:1}
+#sk{top:7%;left:7%;font-size:30px;z-index:2}
+#cq{left:3%;right:3%;bottom:11%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;direction:rtl;z-index:2}
+.cu{width:auto}.cu.f .bb{outline:3px solid #FFB703}
+.bb{font-size:18px;display:inline-block}.fc{font-size:40px}
+.ctr{height:11%;min-height:28px;background:linear-gradient(#A56B3A,#6F4524);line-height:28px;font-size:13px;z-index:3}
+#mn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#mn button{font-size:28px;padding:8px 2px;line-height:1.1}#mn small{display:block;font-size:12px;font-weight:500}
+.ga{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:8px}.ga button{font-size:18px;padding:12px}
+@media(min-width:900px){#gb{width:clamp(400px,34vw,580px);max-height:90vh;font-size:15px}#gt{width:64px;height:64px;font-size:30px}.fc{font-size:56px}.bb{font-size:24px}#mn button{font-size:34px;padding:12px 2px}#mn small{font-size:14px}.ga button{font-size:20px;padding:14px}#sk{font-size:40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.cf{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><h1>ذاكر مع برادوس<small>نظم المعلومات الإدارية</small></h1><button id="th" aria-label="تبديل الوضع الليلي والنهاري">🌙</button><button id="st" aria-label="الإعدادات">🎚️</button><div id="pr"></div></div>
+<nav><a href="#lessons" id="n1">📖 المنهج</a><a href="#quiz" id="n2">✍️ اختبار</a><a href="#wrong" id="n3">🔁 أخطائي</a><a href="#rank" id="n4">🏆 رتبتي</a></nav>
+<div id='sp' hidden><label>☀️ سطوع الموقع<input type='range' id='br2' min='40' max='100' value='100'></label><label>🔤 حجم الخط<input type='range' id='fz' min='85' max='145' value='100'></label><label>🎨 اللون<select id='ac'><option value=''>بيج</option><option value='sage'>أخضر فاتح</option><option value='rose'>وردي هادي</option></select></label><label>⏳ موعد الاختبار<input type='date' id='ex'></label><div id='tm'><b>⏱️ مؤقت التركيز</b><span id='tx'>25:00</span><div class='ct'><button id='ts'>ابدأ</button><button id='tr' class='g'>إعادة</button></div></div><a href='#cur' id='cl' class='add'>📚 المناهج</a><button id='rs' class='g'>رجّعها للوضع الافتراضي</button></div>
+</header>
+<main id="app"></main>
+<aside id='mp'><div id='mb' hidden><b id='tt'>أضف أغانيك عشان تشتغل</b><input type='range' id='tl' min='0' max='100' step='0.1' value='0' aria-label='خط الوقت'><div class='tm'><span id='cu'>0:00</span><span id='du'>0:00</span></div><div class='ct'><button id='pv' aria-label='السابق'>⏮</button><button id='pp' aria-label='تشغيل'>▶</button><button id='nxt' aria-label='التالي'>⏭</button><button id='rp' aria-label='إعادة'>🔁</button></div><label>🔈 الصوت<input type='range' id='vl' min='0' max='1' step='0.05' value='0.8'></label><label class='add'>＋ أضف أغانيك من جهازك<input type='file' id='fl' accept='audio/*' multiple hidden></label><ol id='ql'></ol></div><button id='mt2' aria-label='مشغل الموسيقى'>🎵</button></aside><div id='dim'></div>
+<script>
+const L=[
+["🌍","الشركات الرقمية والعولمة",["الشركة الرقمية تدير أعمالها وعلاقاتها مع العملاء والموظفين والموردين بصورة رقمية.","ظهرت بسبب ثلاثة تغيرات: <b>الموبايل</b> و<b>البيانات الضخمة</b> و<b>الحوسبة السحابية</b>.","من مزاياها: استجابة أفضل للبيئة، واختفاء حدود الزمان والمكان، وتخفيض التكاليف، وتسويق أدق.","العولمة تزيد المنافسة وفرص الأعمال، ولذلك تحتاج الشركات تقنية المعلومات لتواكبها."]],
+["🎯","لماذا تستثمر الشركات في نظم المعلومات؟",["<b>التميز العملياتي:</b> تنفيذ الاستراتيجية بصورة أكثر اتساقًا واعتمادية من المنافسين.","<b>منتجات وخدمات ونماذج أعمال جديدة:</b> نموذج العمل هو كيف تنتج الشركة وتوزع وتبيع لتحقق الربح.","<b>رضا العملاء والموردين</b> بسرعة الاستجابة والطلب الإلكتروني.","<b>تحسين صنع القرار</b> بمعلومات حديثة في اللحظة.","إذا اجتمعت المزايا السابقة تحصل الشركة على <b>الميزة التنافسية</b>."]],
+["⚙️","النظام ومكوناته",["النظام: عناصر مترابطة بحدود واضحة تعمل معًا لتحقيق هدف مشترك.","له ثلاث وظائف: <b>إدخال ← معالجة ← إخراج</b>.","<b>التغذية الراجعة</b> بيانات عن أداء النظام، و<b>التحكم</b> يقيّمها ويعدّل النظام عند الخلل.","النظام الذي يراقب نفسه ويصحح نفسه يسمى <b>سبرنيقي</b>.","نظام المعلومات: يحوّل البيانات (مدخلات) إلى معلومات (مخرجات) لدعم القرار."]],
+["🧩","مكونات نظام المعلومات المحوسب",["<b>العتاد:</b> أجهزة إدخال ومعالجة وإخراج وتخزين واتصال.","<b>البرمجيات:</b> نظام التشغيل + برامج التطبيقات.","<b>قواعد البيانات:</b> المخزن الذي يحتوي بيانات أحداث المنظمة.","<b>الإجراءات:</b> الخطوات والتعليمات لإنجاز العمليات.","<b>الأفراد:</b> أهم عنصر وغالبًا يُهمل، ويؤثر في نجاح النظام أو فشله."]],
+["🕰️","مراحل تطور نظم المعلومات",["<b>معالجة البيانات:</b> المعاملات وحفظ السجلات فقط.","<b>نظم المعلومات الإدارية:</b> تقارير جاهزة للمديرين.","<b>دعم القرار (السبعينات):</b> لأن التقارير المحددة مسبقًا لم تكفِ.","<b>الثمانينات:</b> حوسبة المستخدم، ونظم دعم التنفيذيين، والنظم الخبيرة.","<b>التجارة الإلكترونية</b> مع الإنترنت، ثم <b>ERP</b> وذكاء الأعمال."]],
+["🏢","أبعاد نظم المعلومات والإدارة",["الأبعاد: <b>المنظمة</b> و<b>الإدارة</b> و<b>تقنية المعلومات</b>.","الإدارة العليا (استراتيجية) تضع الخطط للمستقبل، والوسطى (تكتيكية) تراقب وتنفذ، والتشغيلية تشرف على العمل اليومي.","<b>الميزات المكملة:</b> الاستثمار في التقنية لا ينفع وحده، يلزمه تدريب وتغيير الثقافة ونماذج أعمال ودعم الإدارة العليا."]],
+["🔄","عمليات النشاط",["العملية: أنشطة مترابطة تحوّل المدخلات إلى مخرجات ذات قيمة للعميل.","<b>الفاعلية:</b> القدرة على تحقيق النتائج المرغوبة. <b>الكفاءة:</b> النتائج مقابل الموارد المستخدمة.","أنواعها: تشغيلية أساسية، ومساندة (موارد بشرية ومالية)، وإدارية.","العملية المتقاطعة الوظائف تمر بعدة أقسام، مثل الشراء: مبيعات ← حسابات ← مخازن.","الأتمتة تقلل زمن العملية وتكلفتها، مثل حجز الطيران عبر الإنترنت."]],
+["📊","أنواع النظم حسب المستوى الإداري",["<b>TPS معالجة المعاملات:</b> المستوى التشغيلي، قرارات مهيكلة (مبيعات، مرتبات، مخزون).","<b>MIS الإدارية:</b> الإدارة الوسطى، تقارير دورية واستثنائية وحسب الطلب، ومدخلاتها من TPS.","<b>DSS دعم القرار:</b> قرارات شبه مهيكلة وغير مهيكلة بنماذج وتحليل تفاعلي.","<b>ESS دعم المديرين التنفيذيين:</b> المستوى الاستراتيجي، تقارير مختصرة للإدارة العليا.","من منظور وظيفي: نظم مالية ومحاسبية، وموارد بشرية، وتسويق، وتصنيع."]],
+["📡","أنواع شبكات الحاسوب",["<b>LAN:</b> أجهزة متقاربة (مبنى أو مدرسة). <b>WLAN:</b> نفسها لاسلكيًا.","<b>MAN:</b> شبكة مدينة. <b>WAN:</b> تغطي أقاليم وأقطارًا وتربط شبكات متباعدة.","<b>CAN:</b> الحرم الجامعي، مداها من 1 إلى 5 كم.","<b>PAN:</b> شبكة شخصية لا تتجاوز 10 أمتار (بلوتوث).","<b>SAN:</b> شبكة تخزين لنقل بيانات ضخمة وتخزينها."]],
+["🔗","الإنترنت وعناوينه",["الإنترنت شبكة الشبكات وتعمل ببروتوكول TCP/IP، وبدأت عام 1969.","كل جهاز له عنوان IP فريد: IPv4 بطول 32 بت، وIPv6 بطول 128 بت.","الرسالة تتقسم إلى حزم، وكل حزمة فيها عنوان المرسل والمستقبل وجزء من البيانات.","<b>DNS</b> يحوّل اسم النطاق (google.com) إلى عنوان IP.","الامتدادات: com تجاري، edu تعليمي، gov حكومي، org منظمة."]],
+["🏛️","الإنترانت والويب",["<b>الإنترانت:</b> شبكة داخلية للمنظمة بتقنيات الإنترنت، محمية بكلمات المرور وجدران النار.","فوائدها: رفع إنتاجية العاملين، والتعاون، والنشر الإلكتروني.","<b>الويب</b> جزء من الإنترنت وليس هو الإنترنت.","الرابط URL: البروتوكول (http) ثم اسم النطاق ثم المسار ثم اسم الملف.","محركات البحث لا تصل إلى الويب العميق (المحتوى المدفوع أو الخاص)."]]
+];
+const OLD=L.map(l=>l[1]),A=(i,...b)=>L[i][2].push(...b);
+A(0,"عوامل العولمة: انتشار شبكات الاتصال والإنترنت، وتحسن وسائل النقل، وحرية التجارة. وهي تزيد الطلب على العمالة الماهرة وتزيل الحواجز الثقافية.","تعريف الشركة الرقمية: تدير كل أعمالها الهامة وعمليات النشاط عبر شبكات رقمية تغطي المنظمة أو تربط عدة منظمات.","مزايا أخرى: عولمة الأعمال، وتحسين العلاقة مع العملاء، وتحليل معلومات العملاء والمبيعات، وتقسيم الأسواق بدقة.");
+A(2,"النظام يوجد ويعمل في بيئة، وإذا كان جزءًا من نظام أكبر سُمي <b>نظيمًا</b> (نظامًا فرعيًا).","النظام الذي يغيّر نفسه أو بيئته من أجل البقاء يسمى <b>متأقلمًا Adaptive</b>.","أمثلة: التصنيع يقبل الخامات ويخرج البضائع، ومنظمة الأعمال تحوّل الموارد البشرية والاقتصادية إلى سلع وخدمات.");
+A(3,"<b>نظم المعلومات ليست تقنية المعلومات:</b> التقنية (الحاسوب والشبكات) أحد عناصر نظام المعلومات فقط.","العتاد خمسة أنواع: إدخال، معالجة، إخراج، تخزين، اتصال.");
+A(4,"<b>ERP:</b> تدمج التخطيط والتصنيع والمبيعات والمخزون والمالية والموارد البشرية في نظام واحد بواجهة مشتركة.","<b>ذكاء الأعمال:</b> تطبيقات وتقنيات لجمع وتحليل البيانات لدعم القرار الاستراتيجي. والنظم الخبيرة تقدم استشارات في مجالات متعددة.");
+A(6,"المدخلات والمخرجات قد تكون ملموسة (مواد) أو غير ملموسة (معلومات)، ولكل عملية عملاء وأطراف معنية يحددون المخرجات المطلوبة.","<b>المراقبة والقياس:</b> جمع بيانات أداء العملية لتحديد الحاجة للتصحيح أو التحسين.","<b>نمذجة العمليات:</b> تمثيلها لتحليلها وتحسينها وأتمتتها لتقليل الزمن والتكلفة، ويقوم بها محلل الأعمال مع الخبراء.","مثال أمر الشراء: تأكيد الطلب ← عنوان الشحن ← شحن المنتج ← الفاتورة بالبريد ← استلام المبلغ ← أرشفة الطلب.");
+A(9,"طرق الخدمة: <b>DSL</b> (خطوط الهاتف)، وكيبل التلفزيون، وخطوط <b>T1/T3</b> المخصصة للجهات الكبيرة، والأقمار الصناعية.","شركات Tier-1 تتبادل البيانات بكوابل ألياف عابرة للقارات، وTier-2 تستأجر منها وتؤجر لمقدمي الخدمة ISPs.","لا أحد يملك الإنترنت، وتضع سياساته هيئات: <b>IAB</b> (البنية العامة)، و<b>ICANN</b> (أسماء النطاقات وعناوين IP)، و<b>W3C</b> (معايير HTML).","خدمات الإنترنت: البريد الإلكتروني، الدردشة، الرسائل الفورية، والصوت عبر IP (VoIP).");
+A(10,"أشهر خوادم الويب: <b>Apache</b> (مفتوح المصدر ومجاني) ثم <b>IIS</b> من مايكروسوفت.","محرك البحث يعرض النتائج في صفحات تسمى <b>SERPs</b>. وجوجل الأكثر استخدامًا عالميًا، بينما يتصدر Yandex في روسيا وBaidu في الصين وNaver في كوريا.");
+const X=[[9,["💼","قيمة الشبكات للأعمال",["<b>الشبكات:</b> تقليل التكلفة، تسريع الاستجابة، دعم التجارة الإلكترونية، تحسين العمل الجماعي، مشاركة الموارد، الاحتفاظ بالعملاء والموردين، وتطوير منتجات جديدة.","<b>الإنترنت:</b> إيرادات جديدة، خفض تكلفة المعاملات، جذب عملاء جدد، الاحتفاظ بالحاليين، وأسواق وقنوات توزيع جديدة.","<b>الإنترانت:</b> زيادة إنتاجية العاملين، والاتصال والعمل التعاوني، والنشر الإلكتروني (كتيبات وسياسات بلا طباعة)، ودعم عمليات الأعمال.","<b>VoIP:</b> تحوّل الصوت إلى رقمي بتبديل الحزم وتقلل كثيرًا تكلفة الاتصالات البعيدة."]]],[8,["📶","اللاسلكية وWAN وSAN",["شبكة LAN تستخدم Ethernet أو Wi-Fi؛ الألياف الضوئية سريعة لكنها مكلفة. السلكية تستخدم <b>مفاتيح Switches</b> واللاسلكية <b>نقاط وصول AP</b>.","WLAN تمنح حرية الحركة وتتصل بالإنترنت عبر بوابات Gateways. وكل جهاز فيها له كرت شبكة WNIC.","مجموعات الخدمة BSS: <b>مستقلة IBSS</b> (ند للند بلا AP)، و<b>مهيكلة</b> (عبر AP)، و<b>ممتدة</b> (مجموعات مترابطة).","المعيار <b>IEEE 802.11</b> له وضعان: البنية الأساسية (AP يعمل كجسر) والمخصص Ad-hoc. وتحتاج لتشفير لأن الموجات تنتقل في الهواء.","<b>WAN:</b> تستخدم خطوطًا مستأجرة وموجهات Routers، ولها مشكلات قانونية لأنها تعبر حدود الدول.","<b>SAN:</b> أشهر تقنياتها Fibre Channel وiSCSI."]]],[7,["🧾","TPS وMIS وDSS بالتفصيل",["<b>وظائف TPS:</b> إدخال، ومعالجة (تخزين، فرز، تحديث، استرجاع)، وإخراج (وثائق كالفواتير وتقارير رقابة ككشف الرواتب).","المعاملة نتيجتها فورية؛ تسحب مبلغًا فيظهر الرصيد الجديد مباشرة.","<b>تقارير MIS:</b> دورية (مجدولة)، واستثنائية (حالات غير اعتيادية)، وحسب الطلب، ومؤشرات الأداء (جاهزة كل صباح بملخص اليوم السابق).","<b>DSS</b> صُممت للقرار الفردي ثم توسعت للجماعي GDSS. قدراتها: تحليل بالنماذج والرسوم، ووصول مباشر للبيانات، وعرض بالشكل المفضل.","العلاقة: TPS المصدر الرئيسي للبيانات ← MIS ← DSS وESS.","نظم الموارد البشرية: تقارير الموظفين والمؤهلات، وقرارات الترقيات والنقل، وتحديد احتياج التدريب."]]],[5,["🧬","المنظمة وثقافتها وسياساتها",["المنظمة (فنيًا): هيكل اجتماعي رسمي ومستقر يأخذ موارد من البيئة ويعالجها لينتج مخرجات. (سلوكيًا): حقوق والتزامات ومسؤوليات.","عناصرها: الأفراد، الهياكل، عمليات النشاط، السياسات، الثقافة، التقنية، النظم.","<b>الثقافة:</b> افتراضات وقيم وطرق عمل يقبلها معظم الأعضاء. <b>السياسات:</b> تعدد وجهات النظر والصراعات، والجهل بها قد يُفشل النظام.","تُصمم النظم وفق عمليات النشاط، وإذا تغيرت العمليات يجب تعديل النظام.","<b>ميزات مكملة:</b> تنظيمية (ثقافة تدعم الكفاءة، سلطة لا مركزية)، إدارية (دعم الإدارة العليا، تحفيز الإبداع)، اجتماعية (بنية اتصالات، محو أمية حاسوبية، قوانين، شركات خدمية)."]],["🔬","اتجاهات دراسة نظم المعلومات",["علم متعدد التخصصات بلا نظرية واحدة سائدة، ونظم المعلومات <b>نظم تقنية اجتماعية</b> تحتاج أجهزة وبرمجيات وجهودًا تنظيمية واجتماعية.","<b>الاستشراف التقني:</b> نماذج رياضية وعتاد، من علوم الحاسوب وعلوم الإدارة وبحوث العمليات.","<b>الاستشراف السلوكي:</b> علم الاجتماع (تأثير النظم في الأفراد والمنظمات)، وعلم النفس (إدراك المعلومات)، والاقتصاد (الأسواق الرقمية والتكاليف)."]]],[0,["💸","الإنفاق على التقنية والتحول الرقمي",["الإنفاق العالمي على تقنية المعلومات والاتصالات بلغ نحو 3.78 تريليون دولار في 2020، وتوقعت التقديرات ارتفاعه إلى نحو 4.2 تريليون في 2021 بسبب العمل عن بعد.","استطلاع Dell: 80% من المنظمات سرّعت التحول الرقمي في 2020، و89% قالوا إن الوباء أظهر الحاجة لبيئة تقنية أكثر مرونة.","تتوقع IDC أن النمو تقوده أربع منصات: الحوسبة السحابية، الموبايل، الشبكات الاجتماعية، وتحليل البيانات الضخمة.","الإنفاق الجديد يتجه للذكاء الاصطناعي، والروبوتات، والواقع المعزز والافتراضي، والبلوكتشين، والأمن السيبراني."]]]];
+X.forEach(x=>L.splice(x[0]+1,0,...x.slice(1)));
+const Q=[
+["التميز العملياتي يعني:",["تنفيذ استراتيجية العمل بصورة أكثر اتساقًا واعتمادية من المنافسين","زيادة عدد الموظفين","خفض عدد الفروع","تغيير شعار الشركة"]],
+["نموذج العمل (Business Model) هو:",["كيف تنتج الشركة وتوزع وتبيع منتجًا أو خدمة لتحقق الربح","قائمة بأسماء الموظفين","الميزانية السنوية فقط","اسم الشركة التجاري"]],
+["أي مما يلي من وظائف النظام الأساسية؟",["المعالجة","التسويق","التمويل","التوظيف"]],
+["النظم التي تراقب نفسها وتصحح نفسها بالتغذية الراجعة تسمى:",["النظم السبرنيقية","النظم الخبيرة","نظم الند للند","النظم اليدوية"]],
+["التغذية الراجعة هي:",["بيانات عن مدى أداء النظام","مدخلات خام","مخرجات نهائية فقط","عملية تخزين"]],
+["أي مما يلي ليس من مكونات نظام المعلومات المحوسب؟",["المنافسون","الأفراد","قواعد البيانات","الإجراءات"]],
+["أهم عنصر في نظام المعلومات وغالبًا يُهمل:",["الأفراد","العتاد","الطابعات","الكوابل"]],
+["ظهرت نظم دعم القرار لأن تقارير MIS المحددة مسبقًا:",["لم تكن كافية لاتخاذ القرار","كانت مكلفة جدًا","كانت تعمل يدويًا","لم تكن موجودة"]],
+["الإدارة التي تضع القرارات الاستراتيجية وتهتم بمستقبل المنظمة:",["الإدارة العليا","الإدارة الوسطى","الإدارة التشغيلية","الموارد البشرية"]],
+["فاعلية العملية (Effectiveness) هي:",["القدرة على تحقيق النتائج المرغوبة","النتائج مقابل الموارد المستخدمة","سرعة الطباعة","عدد الأقسام"]],
+["كفاءة العملية (Efficiency) هي:",["النتائج المتحققة مقابل الموارد المستخدمة","القدرة على تحقيق الأهداف فقط","عدد العملاء","حجم المبنى"]],
+["عملية الشراء التي تمر بالمبيعات ثم الحسابات ثم المخازن تسمى:",["عملية متقاطعة الوظائف","عملية يدوية بحتة","عملية إدارية عليا","نظام خبير"]],
+["النظام الذي يدعم القرارات المهيكلة في المستوى التشغيلي:",["نظم معالجة المعاملات TPS","نظم دعم المديرين ESS","نظم دعم القرار DSS","الإكسترانت"]],
+["نظم دعم المديرين التنفيذيين ESS تعمل على المستوى:",["الاستراتيجي","التشغيلي","الأدنى","اليدوي"]],
+["التقارير التي تصدر في الحالات غير الاعتيادية وتتطلب انتباه الإدارة:",["التقارير الاستثنائية","التقارير الدورية","التقارير حسب الطلب","تقارير مؤشرات الأداء"]],
+["الميزات المكملة التي تجعل الاستثمار في التقنية مجديًا هي:",["الاستثمار في الإدارة والتدريب وتغيير الثقافة","شراء المزيد من الأجهزة فقط","تقليل عدد الموظفين","إغلاق الأقسام"]],
+["شبكة تربط أجهزة متقاربة في مبنى أو مدرسة:",["LAN","WAN","MAN","SAN"]],
+["الشبكة التي تغطي أقاليم وأقطارًا حول العالم:",["WAN","LAN","PAN","CAN"]],
+["الشبكة الشخصية PAN عادة لا تتجاوز:",["10 أمتار","1 كم","100 كم","5 كم"]],
+["مدى شبكة الحرم الجامعي CAN يتراوح من:",["1 إلى 5 كم","10 أمتار","آلاف الكيلومترات","عدة سنتيمترات"]],
+["عنوان IPv4 يتكون من:",["32 بت","64 بت","128 بت","16 بت"]],
+["وظيفة نظام DNS:",["تحويل اسم النطاق إلى عنوان IP","تشفير الرسائل","تقسيم الرسالة إلى حزم","تقوية الإشارة"]],
+["الإنترانت هي:",["شبكة داخلية تستخدم تقنيات الإنترنت للاستخدام الداخلي","اسم آخر للإنترنت العامة","شبكة أقمار صناعية","متصفح ويب"]],
+["في الرابط http://www.sitebuilder.com/content/features/08261.html البروتوكول هو:",["http","www","com","html"]],
+["الامتداد edu. يدل على:",["مؤسسة تعليمية","جهة حكومية","منظمة غير ربحية","شركة تجارية"]],
+["من المنصات الأربع التي يقود نموها الإنفاق التقني حسب IDC:",["الحوسبة السحابية","الفاكس","الأقراص المرنة","أجهزة البيجر"]],
+["النظام الذي يغير نفسه أو بيئته من أجل البقاء يسمى:",["النظام المتأقلم","النظام الخامل","النظام المغلق","النظام اليدوي"]],
+["تقنية المعلومات بالنسبة لنظام المعلومات هي:",["أحد عناصره","مرادف له تمامًا","نظام منفصل عنه","غير مرتبطة به"]],
+["نظام ERP هو نظام:",["يدمج عمليات المنظمة المختلفة في نظام واحد","خاص بالمبيعات فقط","لتصفح الإنترنت","لحماية الشبكة"]],
+["ثقافة المنظمة هي:",["افتراضات وقيم وطرق عمل يقبلها معظم أعضائها","الهيكل الهرمي للإدارة","قائمة الرواتب","عدد الأقسام"]],
+["من الميزات المكملة التنظيمية:",["سلطة غير مركزية وحقوق قرار موزعة","شراء خوادم أكثر","تقليل التدريب","تقليل الاتصال"]],
+["التخصص الذي يطور نظريات الحوسبة وطرق تخزين البيانات واسترجاعها:",["علوم الحاسوب","علم الاجتماع","علم النفس","الاقتصاد"]],
+["العلم الذي يدرس تأثير نظم المعلومات في الأفراد والمنظمات:",["علم الاجتماع","بحوث العمليات","علوم الحاسوب","الهندسة المدنية"]],
+["توصف نظم المعلومات بأنها نظم تقنية اجتماعية لأنها:",["تحتاج أجهزة وبرمجيات إضافة لجهود اجتماعية وتنظيمية","تعمل بدون بشر","تقتصر على الأجهزة","خاصة بالبرمجة فقط"]],
+["تقرير كشف الرواتب مثال على:",["تقارير الرقابة الصادرة من TPS","تقارير الإدارة العليا","النظم الخبيرة","الإجراءات اليدوية"]],
+["تقارير مؤشرات الأداء تكون جاهزة:",["كل صباح وتلخص نشاط اليوم السابق","كل سنة","عند الطلب فقط","عند حدوث خلل"]],
+["الوضع الذي تتصل فيه الأجهزة اللاسلكية مباشرة دون نقطة وصول:",["Ad-hoc (ند للند)","البنية الأساسية","الممتد","الهجين"]],
+["المعيار الذي بُنيت عليه الشبكات المحلية اللاسلكية:",["IEEE 802.11","TCP/IP","HTTP","DNS"]],
+["تقنيتا الاتصال المسيطرتان في شبكات التخزين SAN:",["Fibre Channel وiSCSI","Ethernet وWi-Fi","DSL وT1","HTTP وFTP"]],
+["ربط فروع بنك عالمي بخطوط مستأجرة وموجهات يكوّن:",["شبكة واسعة WAN","شبكة شخصية PAN","شبكة تخزين SAN","شبكة حرم CAN"]],
+["الجهة التي تدير أسماء النطاقات وعناوين IP:",["ICANN","W3C","IAB","ISP"]],
+["تقنية VoIP:",["تنقل الصوت رقميًا بتبديل الحزم وتقلل تكلفة الاتصالات البعيدة","ترسل الفاكس","تقوّي الإشارة","تخزن البيانات"]],
+["خادم الويب الأشهر المفتوح المصدر والمجاني:",["Apache","IIS","Chrome","Safari"]],
+["المحتوى الذي لا تصل إليه محركات البحث كالمحتوى المدفوع يسمى:",["الويب العميق Deep Web","SERPs","الإكسترانت","DNS"]],
+["من فوائد الإنترانت المباشرة:",["النشر الإلكتروني وتحسين التعاون","بيع المنتجات للعامة","إلغاء الحاجة للموظفين","استبدال الإنترنت"]]
+];
+const QM=[2,2,3,3,3,4,4,5,6,9,9,9,10,10,11,7,12,12,12,12,14,14,16,16,14,1,3,4,5,7,7,8,8,8,11,11,13,13,13,13,14,15,16,16,16];
+const BI='mis';let ACT=BI,CU={};try{CU=JSON.parse(localStorage.getItem('br_cur'))||{};ACT=localStorage.getItem('br_act')||BI}catch(e){}
+if(ACT!==BI&&CU[ACT]){L.length=0;L.push(...CU[ACT].L);Q.length=0;Q.push(...CU[ACT].Q)}else ACT=BI;
+if(ACT===BI){Q.forEach((q,i)=>{q[2]=QM[i]});L[6][2].push(`<svg viewBox='0 0 300 150' width='100%' role='img' aria-label='هرم المستويات الإدارية'><polygon points='150,5 205,50 95,50' fill='#E0A050'/><polygon points='95,55 205,55 250,100 50,100' fill='#6FB3D6'/><polygon points='50,105 250,105 295,148 5,148' fill='#8DB580'/><g font-size='13' text-anchor='middle' fill='#3B2B1D'><text x='150' y='40'>العليا</text><text x='150' y='83'>الوسطى (تكتيكية)</text><text x='150' y='131'>التشغيلية (قرارات يومية)</text></g></svg>`)}
+const KEY=ACT===BI?'br_v1':`br_v1_${ACT}`,CN=ACT===BI?'نظم المعلومات الإدارية':CU[ACT].n;
+let S={done:[],wrong:[]},Z={active:false,N:10};
+try{const t=JSON.parse(localStorage.getItem(KEY));if(t&&t.done&&t.wrong)S=t}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),app=$("#app");
+const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function head(){const p=Math.round(S.done.length/L.length*100);$("#pr").innerHTML="أنجزت "+S.done.length+" من "+L.length+'<div class="bar"><i style="width:'+p+'%"></i></div>';$("#n3").innerHTML="🔁 أخطائي"+(S.wrong.length?"<b>"+S.wrong.length+"</b>":"")}
+function lessons(){app.innerHTML='<div class="hero"><h2>يلا نذاكر 💪</h2><p>افتح كل درس، اقرأ النقاط، ثم اضغط «خلصته». بعدها جرّب نفسك في الاختبار.</p><p id="mt" title="اضغط لعبارة ثانية" style="margin-top:8px;font-weight:800;cursor:pointer">'+rnd(M)+'</p></div>'+L.map((l,i)=>'<details'+(i===0?" open":"")+'><summary><span class="ic">'+l[0]+'</span>'+l[1]+(S.done.includes(i)?'<span class="ck">✓</span>':"")+'</summary><ul>'+l[2].map(b=>"<li>"+b+"</li>").join("")+'</ul><div class="ft"><button data-d="'+i+'" class="'+(S.done.includes(i)?"g":"")+'">'+(S.done.includes(i)?"رجّعه غير منجز":"خلصته ✓")+'</button></div></details>').join("")}
+function setup(){const n=Q.length,opts=[5,10,15,n].filter((v,i,a)=>a.indexOf(v)===i);if(!opts.includes(Z.N))Z.N=10;
+app.innerHTML='<div class="box"><h2 style="margin-top:0">كم سؤال تبي؟</h2><div class="chips">'+opts.map(v=>'<button data-n="'+v+'" class="'+(Z.N===v?"on":"")+'">'+(v===n?"الكل ("+n+")":v)+'</button>').join("")+'</div><p style="color:var(--mut)">الأسئلة اختيار من متعدد، والأسئلة اللي تغلط فيها تنحفظ في «أخطائي».</p><button data-go="1">ابدأ الاختبار</button></div>'}
+function start(ids,mode){Z={active:true,N:Z.N,ids:ids,i:0,s:0,mode:mode,lock:false};if(location.hash!=="#quiz")location.hash="quiz";else route()}
+function ques(){const id=Z.ids[Z.i],q=Q[id];Z.opts=sh(q[1].map((t,k)=>[t,k===0]));Z.lock=false;
+app.innerHTML='<div class="box"><div class="meta"><span>سؤال '+(Z.i+1)+" من "+Z.ids.length+"</span><span>"+(Z.mode==="wrong"?"مراجعة الأخطاء":"اختبار")+'</span></div><p class="q">'+q[0]+"</p>"+Z.opts.map((o,k)=>'<button class="o" data-o="'+k+'">'+o[0]+"</button>").join("")+'<div id="nx"></div></div>'}
+function pick(k){if(Z.lock)return;Z.lock=true;const id=Z.ids[Z.i],ok=Z.opts[k][1],bs=app.querySelectorAll(".o");
+bs.forEach((b,j)=>{if(Z.opts[j][1])b.classList.add("ok")});if(!ok){bs[k].classList.add("no");if(!S.wrong.includes(id))S.wrong.push(id);S.due[id]=Date.now()+864e5;S.stg[id]=0}else{Z.s++;if(Z.mode==="wrong"){const g=(S.stg[id]||0)+1;if(g>=2){S.wrong=S.wrong.filter(x=>x!==id);delete S.due[id]}else{S.stg[id]=g;S.due[id]=Date.now()+3*864e5}}}stat(id,ok);
+save();head();$("#nx").innerHTML='<p style="font-weight:800;color:var(--brd)">'+rnd(ok?C:W)+'</p><button data-nx="1">'+(Z.i+1<Z.ids.length?"السؤال التالي":"شوف النتيجة")+"</button>"}
+function result(){Z.active=false;const p=Math.round(Z.s/Z.ids.length*100),m=p>=80?"ممتاز، كمّل كذا! 🔥":p>=50?"حلو، شوي مراجعة وتصير ممتاز 👌":"لا تضايق، راجع أخطاءك وعيد المحاولة 💪";
+app.innerHTML='<div class="box" style="text-align:center"><p class="sc">'+Z.s+" / "+Z.ids.length+"</p><p>"+m+'</p><div class="chips" style="justify-content:center"><button data-again="1">اختبار جديد</button>'+(S.wrong.length?'<button class="g" data-w="1">أخطائي ('+S.wrong.length+")</button>":"")+"</div></div>"}
+function wrong(){if(!S.wrong.length){app.innerHTML='<div class="em"><div style="font-size:48px">🎉</div>ما عندك أخطاء محفوظة. سوّ اختبار وإذا غلطت بنحفظ السؤال هنا.</div>';return}
+app.innerHTML='<div class="chips"><button data-wall="1">راجعها كلها</button></div>'+S.wrong.map(id=>'<div class="wi"><span>'+Q[id][0]+'</span><div><button data-one="'+id+'">حلّه</button><button class="r" data-del="'+id+'">احذفه</button></div></div>').join("")}
+function route(){const v=(location.hash||"#lessons").slice(1);["lessons","quiz","wrong"].forEach((x,i)=>$("#n"+(i+1)).classList.toggle("on",x===v));head();window.scrollTo(0,0);
+if(v==="quiz")Z.active?ques():setup();else if(v==="wrong")wrong();else lessons()}
+app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.d!==undefined){const i=+d.d;S.done=S.done.includes(i)?S.done.filter(x=>x!==i):S.done.concat(i);lc(i);save();const o=[...app.querySelectorAll("details")].map(x=>x.open);lessons();app.querySelectorAll("details").forEach((x,j)=>x.open=o[j]);head()}
+else if(d.n){Z.N=+d.n;setup()}
+else if(d.go)start(sh(Q.map((_,i)=>i).filter(i=>$('#ls').value==='-1'||Q[i][2]===+$('#ls').value)).slice(0,Z.N),"all");
+else if(d.o!==undefined)pick(+d.o);
+else if(d.nx){Z.i++;Z.i<Z.ids.length?ques():result()}
+else if(d.again){Z.active=false;setup()}
+else if(d.w)location.hash="wrong";
+else if(d.wall)start(sh(S.wrong.slice()),"wrong");
+else if(d.one)start([+d.one],"wrong");
+else if(d.del){S.wrong=S.wrong.filter(x=>x!==+d.del);save();head();wrong()}});
+if(!S.v){S.done=S.done.map(x=>L.findIndex(l=>l[1]===OLD[x])).filter(x=>x>=0);S.v=2;save()}
+let TH=null;try{TH=localStorage.getItem("br_theme")}catch(e){}
+const R=document.documentElement,ic=()=>{$("#th").textContent=R.dataset.theme==="dark"?"☀️":"🌙"};
+R.dataset.theme=TH||"light";ic();
+$("#th").onclick=()=>{const n=R.dataset.theme==="dark"?"light":"dark";R.dataset.theme=n;try{localStorage.setItem("br_theme",n)}catch(e){}ic()};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const M=['يا بطل، شوي شوي وتخلص وانت مرتاح البال 💪','كل صفحة تذاكرها تقرّبك من الدرجة اللي تبيها','لا تقول بعدين، ابدأ الحين وبتشكر نفسك','ركّز يا وحش، المادة مو صعبة مثل ما تتخيل','خذ لك استراحة قهوة وارجع أقوى ☕','اللي يبدأ يخلص، وانت ما شاء الله عليك تبدأ','ثق بنفسك، انت أقوى من هالمادة 🔥','عشر دقايق تركيز تسوي فرق، يلا!','الله يوفقك ويسهّل أمرك 🤍','لا تستعجل النتيجة، المهم ما توقف'];
+const C=['تبارك الله عليك! 🔥','يا سلام عليك، جواب صح!','ما شاء الله، كمّل يا بطل!','عاش من يعرفك! 👏'];
+const W=['ولا يهمك، الغلط يعلّمك وحنا نحفظه لك للمراجعة 💪','قريب، المرة الجاية تصيبها إن شاء الله','عادي يا بعد حيي، ركّز على الجواب الصح وكمّل','هذا السؤال راح لأخطائي ونرجع له بعدين'];
+app.addEventListener('click',e=>{if(e.target.id==='mt')e.target.textContent=rnd(M)});
+let P={b:100,f:100};try{P=Object.assign(P,JSON.parse(localStorage.getItem('br_pref')))}catch(e){}
+const ap=()=>{$('#dim').style.opacity=(100-P.b)/100;R.style.setProperty('--fs',P.f/100);$('#br2').value=P.b;$('#fz').value=P.f;try{localStorage.setItem('br_pref',JSON.stringify(P))}catch(e){}};
+$('#br2').oninput=e=>{P.b=+e.target.value;ap()};$('#fz').oninput=e=>{P.f=+e.target.value;ap()};
+$('#rs').onclick=()=>{P={b:100,f:100};ap()};$('#st').onclick=()=>{$('#sp').hidden=!$('#sp').hidden};ap();
+
+
+const au=new Audio(),PL=[];let ci=-1;
+const fm=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+function ql(){$('#ql').innerHTML=PL.map((t,i)=>'<li data-i="'+i+'" class="'+(i===ci?'on':'')+'">'+t.n+'</li>').join('')}
+function play(i){if(!PL.length)return;ci=(i+PL.length)%PL.length;au.src=PL[ci].u;$('#tt').textContent=PL[ci].n;au.play().catch(()=>{});ql()}
+$('#fl').onchange=e=>{[...e.target.files].forEach(f=>PL.push({f:f,n:f.name.replace(/\.[^.]+$/,'').replace(/[<>&]/g,''),u:URL.createObjectURL(f)}));e.target.value='';ci<0?play(0):ql()};
+$('#mt2').onclick=()=>{$('#mb').hidden=!$('#mb').hidden};
+$('#pp').onclick=()=>{ci<0?$('#fl').click():au.paused?au.play():au.pause()};
+$('#pv').onclick=()=>{au.currentTime>3?au.currentTime=0:play(ci-1)};
+$('#nxt').onclick=()=>play(ci+1);
+$('#rp').onclick=()=>{au.loop=!au.loop;$('#rp').classList.toggle('on',au.loop)};
+$('#tl').oninput=e=>{if(au.duration)au.currentTime=e.target.value/100*au.duration};
+$('#vl').oninput=e=>{au.volume=+e.target.value};au.volume=.8;
+au.onplay=()=>{$('#pp').textContent='⏸'};au.onpause=()=>{$('#pp').textContent='▶'};
+au.ontimeupdate=()=>{$('#tl').value=au.duration?au.currentTime/au.duration*100:0;$('#cu').textContent=fm(au.currentTime)};
+au.onloadedmetadata=()=>{$('#du').textContent=fm(au.duration)};
+au.onended=()=>play(ci+1);
+au.onerror=()=>{const t=PL[ci];if(t&&!t.d){t.d=1;const r=new FileReader();r.onload=()=>{au.src=r.result;au.play().catch(()=>{})};r.readAsDataURL(t.f)}};
+$('#ql').onclick=e=>{const l=e.target.closest('li');if(l)play(+l.dataset.i)};
+const TN=['برونز','فضي','ذهبي','بلاتيني','ماسي','ماستر','غراند ماستر','تشامبيون'],TB=[0,1500,2000,2500,3000,3500,4000,4500],TC=[['#D9955B','#8A5426'],['#E3E8EE','#8E9AA8'],['#FFE08A','#C8921B'],['#A6EFEA','#2E9C9A'],['#9FD0FF','#2F6FD0'],['#C5AEFF','#6B4AD8'],['#FF9A9A','#C2323F'],['#FFE27A','#E0428F']];
+const TG={up:'Uphill Battle',ex:'Expected',rv:'Reversal',cs:'Consolation',ws:'Win Streak',ls:'Loss Streak',cb:'Calibration'},TD={up:'معركة صعبة: ما كنت مرشّح للفوز وفزت',ex:'متوقّع: كنت مرشّح للفوز وفزت',rv:'انعكاس: كنت مرشّح للفوز وخسرت',cs:'عزاء: ما كنت مرشّح للفوز وخسرت',ws:'سلسلة فوز: مكافأة',ls:'سلسلة خسارة: خصم',cb:'معايرة: رتبتك لسا تتحدد'},GD=['up','cs','ws','cb'];
+const rk=sr=>{let t=0;TB.forEach((b,i)=>{if(sr>=b)t=i});const w=(t?500:1500)/5,u=sr-TB[t],di=Math.min(4,Math.floor(u/w));return{t,d:5-di,p:Math.min(100,(u-di*w)/w*100),l:t*5+di,n:`${TN[t]} ${5-di}`}};
+const bd=(t,d,s)=>{const c=TC[t],g=`g${t}${d}`;return `<svg width='${s}' height='${s}' viewBox='0 -12 100 112'><defs><linearGradient id='${g}' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${c[0]}'/><stop offset='1' stop-color='${c[1]}'/></linearGradient></defs>${t>3?`<polygon points='4,38 24,30 24,70 4,62' fill='url(#${g})'/><polygon points='96,38 76,30 76,70 96,62' fill='url(#${g})'/>`:''}<polygon points='50,4 88,26 88,74 50,96 12,74 12,26' fill='url(#${g})' stroke='${c[1]}' stroke-width='4'/><polygon points='50,20 72,50 50,80 28,50' fill='rgba(255,255,255,.35)'/>${t>5?`<polygon points='38,2 50,-10 62,2 50,12' fill='${c[0]}'/>`:''}${d?`<text x='50' y='61' text-anchor='middle' font-size='30' font-weight='800' fill='#fff' stroke='${c[1]}' stroke-width='1.5'>${d}</text>`:''}</svg>`};
+const tk=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+S=Object.assign({sr:1500,due:{},stg:{},st:{},dy:{},n:{},bd:[],lc:[],hist:[],mx:0,m:0,fc:0},S);
+const act=()=>{S.dy[tk(new Date())]=1};
+const stk=()=>{const d=new Date();let c=0;if(!S.dy[tk(d)])d.setDate(d.getDate()-1);while(S.dy[tk(d)]){c++;d.setDate(d.getDate()-1)}return c};
+function stat(id,ok){const a=S.st[id]||[0,0];a[ok?0:1]++;S.st[id]=a;act()}
+function toast(t){const e=document.createElement('div');e.className='ts';e.textContent=t;e.style.bottom=`${90+document.querySelectorAll('.ts').length*46}px`;document.body.appendChild(e);setTimeout(()=>e.remove(),2800)}
+function burst(){for(let i=0;i<14;i++){const e=document.createElement('span');e.className='cf';e.textContent=rnd(['🎉','✨','⭐','🔥']);e.style.left=`${Math.random()*100}vw`;e.style.animationDelay=`${Math.random()*.4}s`;document.body.appendChild(e);setTimeout(()=>e.remove(),2400)}}
+const BG=[['fw','🥇','أول فوز'],['pf','💯','درجة كاملة'],['s3','🔥','٣ أيام متتالية'],['s7','🌟','أسبوع متواصل'],['l5','📘','خلّصت ٥ دروس'],['la','🎓','خلّصت كل الدروس'],['fc','⏱️','أول جلسة تركيز'],['nt','📝','أول ملاحظة'],['q50','🧠','٥٠ إجابة صح'],...[2,3,4,5,6,7].map(t=>[`r${t}`,'🏅',`وصلت ${TN[t]}`])];
+function chk(){const o={fw:S.hist.some(h=>h.r==='w'),pf:S.hist.some(h=>h.s===h.n&&h.n>=5),s3:stk()>=3,s7:stk()>=7,l5:S.done.length>=5,la:L.length>0&&S.done.length>=L.length,fc:S.fc>0,nt:Object.values(S.n).some(x=>x.trim()),q50:Object.values(S.st).reduce((a,b)=>a+b[0],0)>=50};for(let t=2;t<8;t++)o[`r${t}`]=S.mx>=t;BG.forEach(b=>{if(o[b[0]]&&!S.bd.includes(b[0])){S.bd.push(b[0]);toast(`${b[1]} شارة جديدة: ${b[2]}`);burst()}})}
+function gain(n,w){const a=rk(S.sr);S.sr=Math.max(0,Math.min(5000,S.sr+n));const b=rk(S.sr);S.mx=Math.max(S.mx,b.t);toast(`${n>=0?'+':''}${n} SR ${w||''}`);if(b.l>a.l){toast(`⬆️ ترقية إلى ${b.n}`);burst()}chk();save();head()}
+function lc(i){if(S.done.includes(i)&&!S.lc.includes(i)){S.lc.push(i);act();gain(15,'درس منجز')}}
+function match(){const n=Z.ids.length,p=Z.s/n,fav=Z.exp>=.5,r=p>=.6?'w':p>=.4?'d':'l',a=rk(S.sr),lw=S.hist.slice(-2),mods=[];let d=0;if(r==='w'){mods.push(fav?'ex':'up');d=fav?24:42}else if(r==='l'){mods.push(fav?'rv':'cs');d=fav?-39:-18}if(r==='w'&&lw.length===2&&lw.every(h=>h.r==='w')){mods.push('ws');d*=1.25}if(r==='l'&&lw.length===2&&lw.every(h=>h.r==='l')){mods.push('ls');d*=1.25}if(S.m<10&&r!=='d'){mods.push('cb');d*=2}d=Math.round(d*Math.min(1.5,Math.max(.5,n/10)));if(r==='w'&&p===1)d+=5;S.m++;S.hist.push({r,tag:mods[0]||'',d,s:Z.s,n});S.hist=S.hist.slice(-30);S.sr=Math.max(0,Math.min(5000,S.sr+d));const b=rk(S.sr);S.mx=Math.max(S.mx,b.t);act();chk();save();head();return{r,mods,d,a,b}}
+const _hd=head;head=function(){_hd();const r=rk(S.sr);$('#pr').innerHTML=`<a href='#rank' class='rk'>${bd(r.t,r.d,34)}<span>${r.n}<br><small>${S.sr} SR</small></span></a><div class='bar' title='تقدمك في الدروس'><i style='width:${Math.round(S.done.length/(L.length||1)*100)}%'></i></div>`;$('h1 small').textContent=CN};
+const _st=start;start=function(ids,m){if(!ids.length){toast('ما فيه أسئلة هنا');return}_st(ids,m);Z.exp=ids.reduce((a,i)=>{const s=S.st[i]||[0,0];return a+(s[0]+1)/(s[0]+s[1]+2)},0)/ids.length};
+setup=function(){const n=Q.length,o=[5,10,20,n].filter((v,i,a)=>a.indexOf(v)===i);if(!o.includes(Z.N))Z.N=10;app.innerHTML=`<div class='box'><h2 style='margin-top:0'>كم سؤال تبي؟</h2><div class='chips'>${o.map(v=>`<button data-n='${v}' class='${Z.N===v?'on':''}'>${v===n?`الكل (${n})`:v}</button>`).join('')}</div><label>📖 من أي درس؟<select id='ls'><option value='-1'>كل المنهج</option>${L.map((l,i)=>`<option value='${i}'>${l[1]}</option>`).join('')}</select></label><button data-go='1'>ابدأ الاختبار</button></div>`;$('#ls').value=Z.L||'-1'};
+app.addEventListener('change',e=>{if(e.target.id==='ls')Z.L=e.target.value});
+const _pk=pick;pick=function(k){if(Z.lock)return;_pk(k);const q=Q[Z.ids[Z.i]],l=L[q[2]];$('#nx').insertAdjacentHTML('afterbegin',`${q[3]?`<p>💡 ${q[3]}</p>`:''}${l?`<details class='lp'><summary>📖 راجع الدرس: ${l[1]}</summary><ul>${l[2].map(b=>`<li>${b}</li>`).join('')}</ul></details>`:''}`)};
+result=function(){Z.active=false;const m=match(),nm={w:'فوز',l:'خسارة',d:'تعادل'};app.innerHTML=`<div class='box mr'><h2 class='m${m.r}'>${nm[m.r]}</h2><p class='sc'>${Z.s} / ${Z.ids.length}</p><div>${m.mods.map(k=>`<span class='mc ${GD.includes(k)?'g':'r'}'>${TG[k]}</span>`).join('')}</div><p>${m.mods.length?TD[m.mods[0]]:'تعادل، نقاطك ما تغيّرت'}</p><p class='dl'>${m.d>=0?'+':''}${m.d} SR</p><div class='rb'>${bd(m.b.t,m.b.d,96)}<b>${m.b.n} · ${S.sr} SR</b><div class='bar pb'><i style='width:${m.a.p}%'></i></div></div>${m.b.l>m.a.l?`<p class='up2'>⬆️ ترقية إلى ${m.b.n}!</p>`:m.b.l<m.a.l?`<p>⬇️ نزلت إلى ${m.b.n}</p>`:''}<div class='chips' style='justify-content:center'><button data-again='1'>اختبار جديد</button><button class='g' data-w='1'>أخطائي</button><button class='g' data-x='rk'>رتبتي</button></div></div>`;setTimeout(()=>{const i=app.querySelector('.pb i');if(i)i.style.width=`${m.b.p}%`},80);if(m.r==='w')burst()};
+wrong=function(){if(!S.wrong.length){app.innerHTML=`<div class='em'><div style='font-size:48px'>🎉</div>ما عندك أخطاء محفوظة. سوّ اختبار وإذا غلطت بنحفظ السؤال هنا.</div>`;return}const now=Date.now(),du=S.wrong.filter(i=>(S.due[i]||0)<=now);app.innerHTML=`<div class='chips'><button data-wall='1'>راجعها كلها</button>${du.length?`<button data-x='due'>راجع المستحقة (${du.length})</button>`:''}</div><p style='color:var(--mut)'>السؤال اللي تجاوبه صح مرتين في المراجعة يطلع من القائمة لحاله.</p>${S.wrong.map(id=>{const d=Math.ceil(((S.due[id]||0)-now)/864e5);return `<div class='wi'><span>${Q[id][0]}<br><small>${d<=0?'⏰ مستحق للمراجعة الحين':`بعد ${d} يوم`}</small></span><div><button data-one='${id}'>حلّه</button><button class='r' data-del='${id}'>احذفه</button></div></div>`}).join('')}`};
+const _ls=lessons;lessons=function(){_ls();document.querySelectorAll('details').forEach((d,i)=>{d.querySelector('.ft').insertAdjacentHTML('beforeend',` <button class='g' data-x='cv' data-i='${i}'>🙈 غطّي</button><textarea class='nt' data-nt='${i}' placeholder='ملاحظاتك على هذا الدرس…'></textarea>`);d.querySelector('.nt').value=S.n[i]||''});if(P.ex){const dd=Math.ceil((new Date(`${P.ex}T00:00:00`)-new Date().setHours(0,0,0,0))/864e5);if(dd>=0)$('.hero').insertAdjacentHTML('beforeend',`<p style='font-weight:800'>⏳ ${dd?`باقي ${dd} يوم على الاختبار`:'اليوم الاختبار، الله يوفقك!'}</p>`)}};
+function rankView(){const r=rk(S.sr),a=Object.values(S.st),R2=a.reduce((x,y)=>x+y[0],0),W2=a.reduce((x,y)=>x+y[1],0),acc=R2+W2?Math.round(R2/(R2+W2)*100):0,ls=L.map((l,i)=>{let c=0,w=0;Q.forEach((q,j)=>{if(q[2]===i&&S.st[j]){c+=S.st[j][0];w+=S.st[j][1]}});return{i,t:l[1],a:c+w?Math.round(c/(c+w)*100):-1}}),wk=ls.filter(x=>x.a>=0).sort((x,y)=>x.a-y.a)[0];app.innerHTML=`<div class='box rb2'>${bd(r.t,r.d,120)}<div><h2 style='margin:0'>${r.n}</h2><p style='margin:0'>${S.sr} SR</p><div class='bar pb' style='width:100%'><i style='width:${r.p}%'></i></div><small>${Math.round(r.p)}% للقسم الجاي${S.m<10?` · معايرة ${S.m}/10`:''}</small></div></div><div class='box'><div class='tg'>${TN.map((n,t)=>`<div class='${t===r.t?'cur':''}'>${bd(t,0,44)}<small>${n}</small></div>`).join('')}</div></div><div class='box'><b>📊 إحصائياتي</b><p>🔥 أيام متتالية: ${stk()} · ✅ دقة إجاباتك: ${acc}% · ⏱️ جلسات تركيز: ${S.fc}</p>${ls.map(x=>`<div class='ln'><span>${x.t}</span><div class='bar'><i style='width:${Math.max(0,x.a)}%'></i></div><small>${x.a<0?'—':`${x.a}%`}</small></div>`).join('')}${wk?`<p>أضعف درس: <b>${wk.t}</b></p><button data-x='ql' data-i='${wk.i}'>اختبرني فيه</button>`:''}</div><div class='box'><b>🏅 الشارات</b><div class='tg'>${BG.map(b=>`<div class='${S.bd.includes(b[0])?'':'lk'}'><span style='font-size:26px'>${b[1]}</span><small>${b[2]}</small></div>`).join('')}</div></div><div class='box'><b>🕑 آخر الاختبارات</b>${S.hist.slice(-8).reverse().map(h=>`<div class='hl'><span>${{w:'✔ فوز',l:'✖ خسارة',d:'➖ تعادل'}[h.r]}</span><small>${TG[h.tag]||''}</small><b>${h.d>=0?'+':''}${h.d}</b></div>`).join('')||`<p class='em'>لسا ما سويت اختبار</p>`}</div>`}
+function curView(){const ids=[BI,...Object.keys(CU)];app.innerHTML=`<div class='box'><b>📚 مناهجي</b><p style='color:var(--mut)'>المنهج النشط يحوّل الموقع كله (الدروس والأسئلة)، ولكل منهج رتبة وتقدم وأخطاء منفصلة.</p>${ids.map(id=>`<div class='wi'><span>${id===ACT?'✅ ':''}${id===BI?'نظم المعلومات الإدارية':CU[id].n}</span><div>${id===ACT?'':`<button data-x='act' data-i='${id}'>فعّله</button>`}${id===BI?'':`<button class='r' data-x='del' data-i='${id}'>احذفه</button>`}</div></div>`).join('')}</div><div class='box'><b>➕ استيراد منهج جديد</b><p style='color:var(--mut)'>ارسل المنهج لـ Claude في الشات واطلب منه: حوّله لصيغة موقع ذاكر مع برادوس. يعطيك نص JSON تلصقه هنا.</p><input id='cn' placeholder='اسم المنهج (اختياري)' style='width:100%;font:inherit;padding:8px;border-radius:10px;border:2px solid var(--ln);background:var(--bg);color:var(--ink);margin-bottom:8px'><textarea id='cj' class='nt' placeholder='الصق نص JSON هنا'></textarea><div class='chips'><button data-x='imp'>استيراد وتفعيل</button><button class='g' data-x='exp'>اعرض صيغة المنهج الحالي</button></div></div>`}
+const _rt=route;route=function(){const v=(location.hash||'#lessons').slice(1);if(v==='rank'||v==='cur'){[1,2,3].forEach(i=>$(`#n${i}`).classList.remove('on'));$('#n4').classList.toggle('on',v==='rank');head();window.scrollTo(0,0);v==='rank'?rankView():curView();return}$('#n4').classList.remove('on');_rt()};
+app.addEventListener('click',e=>{const l=e.target.closest('.cv li');if(l)l.classList.toggle('rv');const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x,i=b.dataset.i;
+if(x==='cv'){const d=b.closest('details');d.classList.toggle('cv');b.textContent=d.classList.contains('cv')?'👁️ اكشف':'🙈 غطّي'}
+else if(x==='ql')start(sh(Q.map((_,j)=>j).filter(j=>Q[j][2]===+i)).slice(0,10),'all');
+else if(x==='due')start(sh(S.wrong.filter(j=>(S.due[j]||0)<=Date.now())),'wrong');
+else if(x==='rk')location.hash='rank';
+else if(x==='act'){try{localStorage.setItem('br_act',i)}catch(err){}location.reload()}
+else if(x==='del'){delete CU[i];try{localStorage.setItem('br_cur',JSON.stringify(CU));localStorage.removeItem(`br_v1_${i}`);if(ACT===i)localStorage.setItem('br_act',BI)}catch(err){}location.reload()}
+else if(x==='exp')$('#cj').value=JSON.stringify({name:CN,lessons:L,questions:Q});
+else if(x==='imp'){try{const j=JSON.parse($('#cj').value),cs=v=>Array.isArray(v)?v.map(cs):typeof v==='string'?v.replace(/<(\/?)(script|iframe|object|embed)[^>]*>/gi,'').replace(/ on[a-z]+=/gi,' x=').replace(/javascript:/gi,''):v;if(!(Array.isArray(j.lessons)&&j.lessons.length&&Array.isArray(j.questions)&&j.lessons.every(l=>Array.isArray(l)&&Array.isArray(l[2]))&&j.questions.every(q=>Array.isArray(q)&&Array.isArray(q[1])&&q[1].length>1)))throw 0;const id=`c${Date.now()}`;CU[id]={n:$('#cn').value||j.name||'منهج جديد',L:cs(j.lessons),Q:cs(j.questions)};localStorage.setItem('br_cur',JSON.stringify(CU));localStorage.setItem('br_act',id);location.reload()}catch(err){toast('ما قدرت أستورد، تأكد من صيغة النص')}}});
+app.addEventListener('input',e=>{const n=e.target.dataset.nt;if(n!==undefined){S.n[n]=e.target.value;save();if(e.target.value.trim())chk()}});
+const ap2=()=>{R.dataset.ac=P.ac||'';$('#ac').value=P.ac||'';$('#ex').value=P.ex||''};
+$('#ac').onchange=e=>{P.ac=e.target.value;ap();ap2()};$('#ex').onchange=e=>{P.ex=e.target.value;ap()};$('#cl').onclick=()=>{$('#sp').hidden=true};ap2();
+let T={m:'f',s:1500,r:0,h:null};const td=()=>{const x=`${Math.floor(T.s/60)}:${String(T.s%60).padStart(2,'0')}`;$('#tx').textContent=x;if(T.r)document.title=`${x} ⏱️ ذاكر مع برادوس`};
+function tick(){T.s--;if(T.s<=0){if(T.m==='f'){S.fc++;act();gain(10,'جلسة تركيز');toast('خلصت جلسة التركيز! خذ راحة ٥ دقايق ☕');T.m='b';T.s=300}else{toast('رجعنا نذاكر 💪');T.m='f';T.s=1500}}td()}
+$('#ts').onclick=()=>{if(T.r){clearInterval(T.h);T.r=0;$('#ts').textContent='كمّل'}else{T.h=setInterval(tick,1000);T.r=1;$('#ts').textContent='إيقاف'}};
+$('#tr').onclick=()=>{clearInterval(T.h);T={m:'f',s:1500,r:0,h:null};td();$('#ts').textContent='ابدأ';document.title='ذاكر مع برادوس'};
+const KV=k=>/^br_(v1|cur|act|pref|theme)/.test(k);
+let TS={};try{TS=JSON.parse(localStorage.getItem('br_ts'))||{}}catch(e){}
+const _si=Storage.prototype.setItem,_ri=Storage.prototype.removeItem;let DB=null;const pn={};
+const rdoc=k=>DB.d.doc(`data/users/${DB.u}/kv_${k}`);
+function push(k,v){if(!DB)return;clearTimeout(pn[k]);pn[k]=setTimeout(()=>{rdoc(k).set({k,v,t:TS[k]||Date.now()}).catch(()=>{})},1200)}
+Storage.prototype.setItem=function(k,v){_si.call(this,k,v);if(this===localStorage&&KV(k)){TS[k]=Date.now();_si.call(this,'br_ts',JSON.stringify(TS));push(k,v)}};
+Storage.prototype.removeItem=function(k){_ri.call(this,k);if(this===localStorage&&KV(k)){delete TS[k];_si.call(this,'br_ts',JSON.stringify(TS));if(DB)rdoc(k).delete().catch(()=>{})}};
+(async()=>{try{if(typeof claude==='undefined'||!claude.use)return;const u=await claude.use('user'),d=await claude.use('db');if(!u||!d)return;const id=await u.id();if(!id)return;DB={d,u:id};const qs=await d.collection(`data/users/${id}`).get();let ch=0;qs.docs.forEach(s=>{const r=s.data();if(r&&r.k&&KV(r.k)&&(r.t||0)>(TS[r.k]||0)){_si.call(localStorage,r.k,r.v);TS[r.k]=r.t;ch=1}});_si.call(localStorage,'br_ts',JSON.stringify(TS));if(ch){location.reload();return}Object.keys(localStorage).filter(KV).forEach(k=>{if(!TS[k])TS[k]=Date.now();push(k,localStorage.getItem(k))})}catch(e){}})();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('br_music',1);r.onupgradeneeded=()=>r.result.createObjectStore('s',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>ok(r.result);r.onerror=()=>no()});
+const itx=async(m,f)=>{const d=await idb();return new Promise((ok,no)=>{const t=d.transaction('s',m);const q=f(t.objectStore('s'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no()})};
+ql=function(){$('#ql').innerHTML=PL.map((t,i)=>`<li data-i='${i}' class='${i===ci?'on':''}'>${t.n} <button class='r' data-r='${i}' aria-label='حذف'>✕</button></li>`).join('')};
+$('#fl').onchange=async e=>{for(const f of e.target.files){const n=f.name.replace(/[.][^.]+$/,'').replace(/[<>&]/g,'');let id=null;try{id=await itx('readwrite',s=>s.add({n,b:f}))}catch(err){toast('ما قدرت أحفظ الأغنية في المتصفح')}PL.push({id,f,n,u:URL.createObjectURL(f)})}e.target.value='';ci<0?play(0):ql()};
+$('#ql').onclick=async e=>{const r=e.target.closest('[data-r]');if(r){const i=+r.dataset.r,t=PL[i];if(t.id!=null)try{await itx('readwrite',s=>s.delete(t.id))}catch(err){}if(i===ci){au.pause();ci=-1;$('#tt').textContent='أضف أغانيك'}else if(i<ci)ci--;PL.splice(i,1);ql();return}const l=e.target.closest('li');if(l)play(+l.dataset.i)};
+$('#pp').onclick=()=>{if(ci<0)PL.length?play(0):$('#fl').click();else au.paused?au.play():au.pause()};
+const _pl=play;play=function(i){_pl(i);P.ci=ci;ap()};
+const _vo=$('#vl').oninput,_ro=$('#rp').onclick;$('#vl').oninput=e=>{_vo(e);P.v=au.volume;ap()};$('#rp').onclick=()=>{_ro();P.rp=au.loop;ap()};
+if(P.v!=null){au.volume=P.v;$('#vl').value=P.v}if(P.rp){au.loop=true;$('#rp').classList.add('on')}
+itx('readonly',s=>s.getAll()).then(rs=>{(rs||[]).forEach(r=>PL.push({id:r.id,f:r.b,n:r.n,u:URL.createObjectURL(r.b)}));if(PL.length){ci=Math.min(P.ci||0,PL.length-1);$('#tt').textContent=PL[ci].n;au.src=PL[ci].u}ql()}).catch(()=>{});
+const ZK=`br_z_${KEY}`;
+const _qs=ques;ques=function(){_qs();try{localStorage.setItem(ZK,JSON.stringify({ids:Z.ids,i:Z.i,s:Z.s,mode:Z.mode,exp:Z.exp,N:Z.N}))}catch(e){}};
+const _rz=result;result=function(){_rz();try{localStorage.removeItem(ZK)}catch(e){}};
+try{const z=JSON.parse(localStorage.getItem(ZK));if(z&&z.ids&&z.ids.length&&z.ids.every(i=>Q[i])&&z.i<z.ids.length)Z=Object.assign({active:true,lock:false},z)}catch(e){}
+const _l2=lessons;lessons=function(){_l2();if(Z.active)$('.hero').insertAdjacentHTML('beforeend',`<p><a href='#quiz' style='color:inherit;font-weight:800'>▶ عندك اختبار ما خلصته، كمّله</a></p>`)};
+const _r2=route;route=function(){try{localStorage.setItem('br_tab',(location.hash||'#lessons').slice(1))}catch(e){}_r2()};
+try{const t=localStorage.getItem('br_tab');if(!location.hash&&t&&t!=='lessons')location.hash=t}catch(e){}
+const ts2=()=>{try{localStorage.setItem('br_tm',JSON.stringify({m:T.m,s:T.s,e:T.r?Date.now()+T.s*1000:0}))}catch(e){}};
+const _o1=$('#ts').onclick,_o2=$('#tr').onclick;$('#ts').onclick=()=>{_o1();ts2()};$('#tr').onclick=()=>{_o2();ts2()};
+const _tk=tick;tick=function(){_tk();if(T.s===300||T.s===1500)ts2()};
+try{const t=JSON.parse(localStorage.getItem('br_tm'));if(t){T.m=t.m;T.s=t.s;if(t.e){const r=Math.round((t.e-Date.now())/1000);if(r>0){T.s=r;$('#ts').click()}else{T.s=t.m==='f'?1500:300}}td()}}catch(e){}
+const _cv=curView;curView=function(){_cv();app.insertAdjacentHTML('beforeend',`<div class='box'><b>💾 نسخة احتياطية</b><p style='color:var(--mut)'>${DB?'☁️ تقدمك محفوظ أيضاً على حسابك.':'💾 الحفظ حالياً على هذا المتصفح فقط.'} هذي نسخة احتياطية إضافية (الأغاني ما تدخل فيها): انسخ النص واحتفظ فيه، ولصقه هنا يرجّع كل شي.</p><textarea id='bk' class='nt' placeholder='نص النسخة'></textarea><div class='chips'><button data-x='bk'>أنشئ نسخة</button><button class='g' data-x='rs2'>استرجع من النص</button></div></div>`)};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;if(x==='bk')$('#bk').value=JSON.stringify(Object.fromEntries(Object.keys(localStorage).filter(KV).map(k=>[k,localStorage.getItem(k)])));else if(x==='rs2'){try{const o=JSON.parse($('#bk').value);Object.entries(o).forEach(([k,v])=>{if(KV(k))localStorage.setItem(k,v)});location.reload()}catch(err){toast('النص غير صحيح')}}});
+if(S.tk==null){S.tk=3;S.ca=0;S.gs={d:'',v:0};S.gb=0}
+BG.push(['g1','☕','أول وردية']);
+const _sa=stat;stat=function(id,ok){_sa(id,ok);if(ok&&++S.ca%5===0){S.tk++;toast('🎟️ +1 تذكرة وردية')}};
+const _gn=gain;gain=function(n,w){if(w==='درس منجز'||w==='جلسة تركيز'){S.tk++;toast('🎟️ +1 تذكرة وردية')}_gn(n,w)};
+const MN=['☕','🍵','🥤','🥐','🍰','🧋'],FC=['🧔','👩','👴','🧕','👦','👧','👨‍🎓','👩‍🎓','🧑‍🍳','👳'];
+const GE=['يا بطل، ذاكر شوي وأنا أنتظرك ☕','المنهج ما راح يذاكر نفسه 😄','خلصت قهوتك؟ يلا للدروس 📖','ما شاء الله عليك، كمّل 💪','أنا واثق إنك تجيب الدرجة الكاملة','رتبتك فوق، لا توقف!','دقيقتين مذاكرة وترجع لي أقوى'];
+const cheer=()=>{const r=Math.random();if(r<.35&&S.wrong.length)return `عندك ${S.wrong.length} سؤال في أخطائي، راجعهم 🔁`;if(r<.6&&S.done.length)return `خلّصت ${S.done.length} من ${L.length} درس، شد حيلك!`;return rnd(GE)};
+document.body.insertAdjacentHTML('beforeend',`<aside id='gp'><div id='gb' hidden><div class='gh'><b>☕ مقهى برادوس</b><span id='gi'></span></div><div id='sc'><span id='sk'>☀️</span><div id='cq'></div><div class='ctr'>🧑‍🍳 أنت الكاشير</div></div><div id='gs'></div><div id='ty'></div><div id='mn'>${MN.map(e=>`<button data-g='${e}'>${e}</button>`).join('')}</div><div class='ct'><button data-g='ok'>سلّم ✅</button><button class='g' data-g='cl'>🗑️</button></div><div class='chips' id='gm'><button data-g='d'>☀️ وردية نهار</button><button data-g='n'>🌙 وردية ليل</button><button class='g' data-g='f'>تجريبي</button></div></div><button id='gt' aria-label='لعبة المقهى'>☕</button></aside>`);
+let G={on:0};const say=t=>{$('#gs').innerHTML=t};
+function gUi(){$('#gi').textContent=`🎟️ ${S.tk} · 🏆 ${S.gb||0}${G.on?` · ⏱️ ${Math.ceil(G.t)} · ✅ ${G.sv} · ❌ ${G.ms}`:''}`;$('#ty').textContent=G.on?(G.tray.join(' ')||'الصينية فاضية'):'';$('#cq').innerHTML=G.on?G.q.map((c,i)=>`<div class='cu ${i?'':'f'}'><div class='bb'>${c.o.join('')}</div><div class='pt2'><i style='width:${c.p/c.pt*100}%;background:hsl(${c.p/c.pt*120},70%,45%)'></i></div><div class='fc'>${c.f}</div></div>`).join(''):'';document.querySelectorAll('#mn button,#gp .ct button').forEach(b=>{b.disabled=!G.on})}
+function gSpawn(){const k=1+Math.floor(Math.random()*(G.n?3:2)),o=[];for(let i=0;i<k;i++)o.push(rnd(MN));const pt=(G.n?9:12)+k*3,c={f:rnd(FC),o,pt,p:pt};G.q.push(c);if(Math.random()<.3)say(`${c.f}: ${cheer()}`)}
+function gTick(){if($('#gb').hidden||document.hidden)return;G.t-=.1;G.sp-=.1;G.q.forEach(c=>{c.p-=.1});const gone=G.q.filter(c=>c.p<=0);if(gone.length){G.ms+=gone.length;G.q=G.q.filter(c=>c.p>0);say('😤 زبون راح! لازم أسرع')}if(G.sp<=0&&G.q.length<3&&G.t>6){gSpawn();G.sp=G.n?3+Math.random()*1.5:4+Math.random()*2}if(G.t<=0)gEnd();gUi()}
+function gServe(){const c=G.q[0];if(!c||!G.tray.length)return;if([...G.tray].sort().join()===[...c.o].sort().join()){const f=c.p/c.pt>.5;G.q.shift();G.sv++;if(f)G.fs++;say(f?'⚡ سريع! شكراً يا كاشير':'شكراً، تأخرت شوي بس تمام 👌')}else{c.p-=2;say('🙄 مو هذا طلبي!')}G.tray=[];gUi()}
+function gEnd(){clearInterval(G.h);const g=G;G={on:0};let d=g.free?0:Math.max(0,Math.min(20,g.sv*3+g.fs*2-g.ms*3));if(g.n)d=Math.round(d*1.5);const dt=tk(new Date());if(S.gs.d!==dt)S.gs={d:dt,v:0};const room=Math.max(0,60-S.gs.v),cp=d>room;d=Math.min(d,room);S.gs.v+=d;if(g.sv>S.gb)S.gb=g.sv;say(`🏁 خلصت الوردية: ✅ ${g.sv} (⚡${g.fs}) · ❌ ${g.ms}${g.free?' · تجريبي بدون رانك':''}${cp?' · وصلت حد رانك اللعبة اليوم، ذاكر عشان ترفع أكثر':''}<br>${cheer()}`);if(!g.free&&!S.bd.includes('g1')){S.bd.push('g1');toast('☕ شارة جديدة: أول وردية');burst()}if(d>0)gain(d,'وردية');else save();gUi()}
+function gStart(m){if(G.on)return;const free=m==='f';if(!free){if(S.tk<1){say(`🎟️ خلصت تذاكرك! <a href='#lessons' style='color:inherit'>ذاكر شوي</a> وتاخذ تذكرة، أو جرّب التجريبي`);return}S.tk--;save()}const n=m==='n';G={on:1,n,free,t:60,q:[],tray:[],sv:0,ms:0,fs:0,sp:1,h:setInterval(gTick,100)};$('#sc').classList.toggle('ngt',n);$('#sk').textContent=n?'🌙':'☀️';say(n?'وردية الليل بدت 🌙 الزباين أسرع!':'وردية النهار بدت ☀️ يلا!');gUi()}
+$('#gp').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='gt'){$('#gb').hidden=!$('#gb').hidden;if(!$('#gb').hidden&&!G.on)say(cheer());gUi();return}const k=b.dataset.g;if(!k)return;if(k==='d'||k==='n'||k==='f')gStart(k);else if(!G.on)return;else if(k==='cl'){G.tray=[];gUi()}else if(k==='ok')gServe();else if(G.tray.length<4){G.tray.push(k);gUi()}};
+setInterval(()=>{if(!G.on&&!$('#gb').hidden)say(cheer())},15000);gUi();
+const MI=[['☕','قهوة'],['🍵','شاي'],['🥤','عصير'],['🥐','كرواسان'],['🍰','كيك'],['🧋','بوبا']];
+const SB=[[8,105,30],[44,88,28],[78,112,30],[116,96,26],[176,108,26],[208,92,24],[268,102,30],[304,118,14],[322,72,18],[342,52,18],[364,88,18]];
+const SKY=`<svg viewBox='0 0 400 230' preserveAspectRatio='xMidYMid slice' style='position:absolute;inset:0;width:100%;height:100%'><g class='st'>${[[30,20],[90,45],[140,15],[210,30],[300,18],[360,40],[60,70],[330,70]].map(p=>`<circle cx='${p[0]}' cy='${p[1]}' r='1.3' fill='#fff'/>`).join('')}</g><g fill='var(--bf)'>${SB.map(b=>`<rect x='${b[0]}' y='${b[1]}' width='${b[2]}' height='${150-b[1]}'/>`).join('')}<polygon points='342,52 360,52 351,34'/><path d='M150,150L154,62L166,62L170,150Z'/><circle cx='160' cy='54' r='9'/><rect x='159' y='26' width='2' height='20'/><rect x='236' y='78' width='28' height='72'/><path d='M236,78V44L244,30H246V78Z M264,78V44L256,30H254V78Z'/><rect x='244' y='34' width='12' height='4'/></g><g class='wn' fill='var(--wl)'>${SB.map(b=>{let s='';for(let y=b[1]+8;y<146;y+=9)for(let x=b[0]+4;x<b[0]+b[2]-4;x+=7)if(Math.random()<.55)s+=`<rect x='${x}' y='${y}' width='3' height='4'/>`;return s}).join('')}</g><rect y='150' width='400' height='80' fill='var(--gd)'/><rect x='2' y='2' width='396' height='226' fill='none' stroke='#5A3A1E' stroke-width='6'/><line x1='200' y1='0' x2='200' y2='150' stroke='#5A3A1E' stroke-width='4'/></svg>`;
+$('#gb').innerHTML=`<div class='gh'><b>☕ مقهى برادوس · الرياض</b><span id='gi'></span></div><div id='sc'>${SKY}<span id='sk'>☀️</span><div id='cq'></div><div class='ctr'>🧑‍🍳 أنت الكاشير</div></div><div id='gs'></div><div id='ty'></div><div id='mn'>${MI.map(m=>`<button data-g='${m[0]}'>${m[0]}<small>${m[1]}</small></button>`).join('')}</div><div class='ga'><button data-g='ok'>سلّم ✅</button><button class='g' data-g='cl'>مسح 🗑️</button></div><div class='chips' id='gm'><button data-g='d'>☀️ وردية نهار</button><button data-g='n'>🌙 وردية ليل</button><button class='g' data-g='f'>تجريبي</button></div>`;
+let gid=0;
+gUi=function(){const o=G.on;$('#gi').textContent=`🎟️ ${S.tk} · 🏆 ${S.gb||0}${o?` · ⏱️ ${Math.ceil(G.t)} · ✅ ${G.sv} · ❌ ${G.ms}`:''}`;$('#ty').textContent=o?(G.tray.join(' ')||'الصينية فاضية'):'';const sig=o?G.q.map(c=>c.id).join():'';if(sig!==G.sg){G.sg=sig;$('#cq').innerHTML=o?G.q.map((c,i)=>`<div class='cu ${i?'':'f'}'><div class='bb'>${c.o.join('')}</div><div class='pt2'><i></i></div><div class='fc'>${c.f}</div></div>`).join(''):''}if(o)$('#cq').querySelectorAll('.pt2 i').forEach((el,i)=>{const c=G.q[i],r=c.p/c.pt;el.style.width=`${r*100}%`;el.style.background=`hsl(${r*120},70%,45%)`});$('#gm').style.display=o?'none':'';document.querySelectorAll('#mn button,#gp .ga button').forEach(b=>{b.disabled=!o})};
+gSpawn=function(){const k=1+Math.floor(Math.random()*(G.n?3:2)),o=[];for(let i=0;i<k;i++)o.push(rnd(MN));const pt=(G.n?14:18)+k*3,c={id:++gid,f:rnd(FC),o,pt,p:pt};G.q.push(c);if(Math.random()<.3)say(`${c.f}: ${cheer()}`)};
+gTick=function(){if($('#gb').hidden||document.hidden)return;G.t-=.1;G.sp-=.1;G.q.forEach((c,i)=>{c.p-=i?.05:.1});const gone=G.q.filter(c=>c.p<=0);if(gone.length){G.ms+=gone.length;G.q=G.q.filter(c=>c.p>0);say('😤 زبون راح! لازم أسرع')}if(G.sp<=0&&G.q.length<(G.n?3:2)&&G.t>10){gSpawn();G.sp=G.n?6.5+Math.random()*1.5:9+Math.random()*2}if(G.t<=0)gEnd();gUi()};
+gStart=function(m){if(G.on)return;const free=m==='f';if(!free){if(S.tk<1){say(`🎟️ خلصت تذاكرك! <a href='#lessons' style='color:inherit'>ذاكر شوي</a> وتاخذ تذكرة، أو جرّب التجريبي`);return}S.tk--;save()}const n=m==='n';G={on:1,n,free,t:80,q:[],tray:[],sv:0,ms:0,fs:0,sp:1,sg:null,h:setInterval(gTick,100)};$('#sc').classList.toggle('ngt',n);$('#sk').textContent=n?'🌙':'☀️';say(n?'وردية الليل بدت 🌙 الزباين أسرع!':'وردية النهار بدت ☀️ يلا!');gUi()};
+const _gc=$('#gp').onclick;$('#gp').onclick=e=>{_gc(e);if(!G.on){const h=new Date().getHours(),n=h>=18||h<5;$('#sc').classList.toggle('ngt',n);$('#sk').textContent=n?'🌙':'☀️'}};
+gUi();
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
